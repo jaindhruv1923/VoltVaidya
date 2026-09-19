@@ -1,0 +1,5 @@
+google-adk
+litellm
+pandas
+pytest
+python-dotenv

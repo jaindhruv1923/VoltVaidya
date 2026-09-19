@@ -1,0 +1,15 @@
+# Virtual environment
+.venv/
+
+# Logs
+logs/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Pytest cache
+.pytest_cache/
+
+# Environment files
+.env

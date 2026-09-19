@@ -1,0 +1,39 @@
+"""
+Audit logger for VoltVaidya.
+Provides immutable JSONL audit trails for all routing decisions.
+"""
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_LOG_PATH = str(BASE_DIR / "logs" / "audit.jsonl")
+
+
+def log_decision(
+    input_summary: dict,
+    chosen_agent: str,
+    reason: str,
+    used_fallback: bool = False,
+    log_path: str = DEFAULT_LOG_PATH,
+) -> dict:
+    """
+    Append an agent routing decision to the persistent audit log.
+    WHAT: Serializes input telemetry, selected specialist, justification, and fallback flag into a JSONL entry.
+    WHY: Preserves decision transparency and accountability for appliance maintenance recommendations.
+    """
+    os.makedirs(os.path.dirname(os.path.abspath(log_path)), exist_ok=True)
+    
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "input_summary": input_summary,
+        "chosen_agent": chosen_agent,
+        "reason": reason,
+        "used_fallback": used_fallback,
+    }
+    
+    with open(log_path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+        
+    return entry
