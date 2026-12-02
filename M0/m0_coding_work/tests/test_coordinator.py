@@ -83,3 +83,26 @@ def test_unknown_agent_triggers_fallback(monkeypatch):
     decision = coordinator.route(DUMMY_SUMMARY)
     assert decision["next_agent"] == "anomaly"
     assert decision["reason"] == "fallback: unparseable model output"
+
+
+def test_non_string_payload_and_field_types_trigger_fallback(monkeypatch):
+    """Non-string raw replies and non-string JSON field types safely fall back."""
+    monkeypatch.setattr(coordinator, "call_llm", lambda _: None)
+    assert coordinator.route(DUMMY_SUMMARY)["reason"] == "fallback: unparseable model output"
+
+    monkeypatch.setattr(coordinator, "call_llm", lambda _: '{"next_agent": 42, "reason": null}')
+    assert coordinator.route(DUMMY_SUMMARY)["reason"] == "fallback: unparseable model output"
+
+
+def test_prose_braces_around_json_still_parse(monkeypatch):
+    """Surrounding braces in reasoning notes must not break JSON object extraction."""
+    response = (
+        "Note {context: rising trend} -> "
+        '{"next_agent": "reporting", "reason": "Generate summary report."} '
+        "{end}"
+    )
+    monkeypatch.setattr(coordinator, "call_llm", lambda _: response)
+
+    decision = coordinator.route(DUMMY_SUMMARY)
+    assert decision["next_agent"] == "reporting"
+    assert decision["reason"] == "Generate summary report."

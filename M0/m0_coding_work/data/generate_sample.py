@@ -18,24 +18,29 @@ def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
     WHAT: Produces a DataFrame of timestamps and wattage with gradual degradation drift in recent readings.
     WHY: Provides reproducible input data to test baseline calculation and anomaly detection.
     """
+    if n_rows <= 0:
+        raise ValueError("n_rows must be a positive integer.")
+
     random.seed(seed)
     start_time = datetime(2026, 9, 1, 0, 0, 0)
     timestamps = [start_time + timedelta(minutes=15 * i) for i in range(n_rows)]
-    
-    baseline_rows = n_rows - 40
+
+    recent_count = min(40, n_rows)
+    baseline_rows = n_rows - recent_count
     watts = []
-    
-    # First 160 readings: stable baseline around 1200W with minor noise (+/- 25W)
+
+    # Baseline readings: steady power draw around 1200W with minor noise (+/- 25W)
     for _ in range(baseline_rows):
         noise = random.uniform(-25.0, 25.0)
         watts.append(round(1200.0 + noise, 2))
-        
-    # Last 40 readings: linear upward drift averaging ~15% higher (~180W average increase)
-    for i in range(40):
+
+    # Recent window: linear upward drift averaging ~15% higher (~180W average increase)
+    drift_denom = max(recent_count - 1, 1)
+    for i in range(recent_count):
         noise = random.uniform(-25.0, 25.0)
-        drift = (i / 39.0) * 360.0
+        drift = (i / drift_denom) * 360.0
         watts.append(round(1200.0 + drift + noise, 2))
-        
+
     return pd.DataFrame({"timestamp": [ts.strftime("%Y-%m-%d %H:%M:%S") for ts in timestamps], "watts": watts})
 
 
@@ -45,9 +50,10 @@ def save_sample_data(output_path: str = DEFAULT_DATA_PATH) -> str:
     WHAT: Ensures destination directory exists and exports the telemetry dataset.
     WHY: Persists test fixture on disk for pipeline runs and test assertions.
     """
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    target_path = os.path.abspath(output_path)
+    os.makedirs(os.path.dirname(target_path), exist_ok=True)
     df = generate_telemetry_data()
-    df.to_csv(output_path, index=False)
+    df.to_csv(target_path, index=False)
     return output_path
 
 

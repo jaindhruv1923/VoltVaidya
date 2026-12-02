@@ -16,12 +16,15 @@ def build_summary(csv_path: str) -> dict:
     
     if "watts" not in df.columns:
         raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.")
-    
-    n_rows = len(df)
-    watts_series = df["watts"]
-    
+
+    watts_series = pd.to_numeric(df["watts"], errors="coerce").dropna()
+    n_rows = len(watts_series)
+    if n_rows == 0:
+        raise ValueError(f"Telemetry CSV at {csv_path} contains no valid 'watts' readings.")
+
     mean_watts = round(float(watts_series.mean()), 2)
-    std_watts = round(float(watts_series.std()), 2)
+    raw_std = watts_series.std()
+    std_watts = 0.0 if pd.isna(raw_std) else round(float(raw_std), 2)
     
     # Baseline covers initial steady operation (first 160 readings)
     baseline_slice = watts_series.iloc[:160] if n_rows >= 160 else watts_series

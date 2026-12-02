@@ -63,31 +63,47 @@ def call_llm(prompt: str) -> str:
     return asyncio.run(_execute())
 
 
+def _extract_routing_dict(cleaned_text: str) -> dict | None:
+    """Scan cleaned model output for the first valid JSON object mapping."""
+    decoder = json.JSONDecoder()
+    for idx, ch in enumerate(cleaned_text):
+        if ch != "{":
+            continue
+        try:
+            parsed, _ = decoder.raw_decode(cleaned_text, idx)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+    return None
+
+
 def parse_routing_response(raw_text: str) -> tuple[dict, bool]:
     """
     Extract and validate routing JSON from model response text.
     WHAT: Cleans <think> tags, strips markdown fences, and parses JSON keys.
     WHY: Local models often output reasoning tags or markdown blocks that break raw json.loads.
     """
+    fallback = {"next_agent": "anomaly", "reason": "fallback: unparseable model output"}
+    if not isinstance(raw_text, str):
+        return fallback, True
+
     cleaned = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
     if "```" in cleaned:
         cleaned = re.sub(r"^```(?:json)?", "", cleaned, flags=re.MULTILINE)
         cleaned = re.sub(r"```$", "", cleaned, flags=re.MULTILINE).strip()
 
-    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
-    candidate = match.group(0) if match else cleaned
-
-    try:
-        data = json.loads(candidate)
-        if isinstance(data, dict):
-            agent = data.get("next_agent", "").strip().lower()
-            reason = data.get("reason", "").strip()
+    data = _extract_routing_dict(cleaned)
+    if isinstance(data, dict):
+        raw_agent = data.get("next_agent")
+        raw_reason = data.get("reason")
+        if isinstance(raw_agent, str) and isinstance(raw_reason, str):
+            agent = raw_agent.strip().lower()
+            reason = raw_reason.strip()
             if agent in ALLOWED_AGENTS and reason:
                 return {"next_agent": agent, "reason": reason}, False
-    except (json.JSONDecodeError, TypeError):
-        pass
 
-    return {"next_agent": "anomaly", "reason": "fallback: unparseable model output"}, True
+    return fallback, True
 
 
 def route(summary: dict) -> dict:
