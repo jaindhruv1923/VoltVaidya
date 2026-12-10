@@ -3,8 +3,10 @@ Anomaly detection agent stub for VoltVaidya.
 Placeholder module for statistical anomaly detection and degradation scoring.
 """
 
+from typing import Dict, Any
 
-def run(payload: dict) -> dict:
+
+def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     Execute anomaly detection stub.
     WHAT: Returns a placeholder response acknowledging input payload.

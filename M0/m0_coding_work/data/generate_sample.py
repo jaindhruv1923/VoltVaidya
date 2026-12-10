@@ -9,7 +9,7 @@ from pathlib import Path
 import random
 import pandas as pd
 
-DEFAULT_DATA_PATH = str(Path(__file__).resolve().parent / "sample_telemetry.csv")
+DEFAULT_DATA_PATH: str = str(Path(__file__).resolve().parent / "sample_telemetry.csv")
 
 
 def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
