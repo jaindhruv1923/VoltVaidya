@@ -2,10 +2,12 @@
 Telemetry summary builder for VoltVaidya.
 Computes statistical baselines and drift trends from raw power measurements.
 """
+from typing import Any
+
 import pandas as pd
 
 
-def build_summary(csv_path: str) -> dict:
+def build_summary(csv_path: str) -> dict[str, Any]:
     """
     Build statistical summary of appliance power telemetry from a CSV file.
     WHAT: Computes mean, standard deviation, baseline (first 160 rows), recent window (last 40 rows),
