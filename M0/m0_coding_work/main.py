@@ -19,6 +19,9 @@ def run_pipeline(csv_path: str = DEFAULT_CSV_PATH) -> None:
     WHAT: Ingests CSV data, computes summary, queries coordinator, logs decision, and displays output.
     WHY: Demonstrates the foundational telemetry-to-agent coordination workflow.
     """
+    if not csv_path:
+        raise ValueError("Telemetry file path cannot be empty or None.")
+
     if not os.path.exists(csv_path):
         print(f"Telemetry file not found at {csv_path}. Generating sample data...")
         from data.generate_sample import save_sample_data
@@ -47,6 +50,9 @@ def run_pipeline(csv_path: str = DEFAULT_CSV_PATH) -> None:
             print("To start Ollama, open a terminal and run: ollama serve")
             sys.exit(1)
         raise
+
+    if not isinstance(decision, dict) or "next_agent" not in decision or "reason" not in decision:
+        raise ValueError("Coordinator returned invalid or incomplete decision structure.")
 
     # Record decision if route did not already log it as fallback
     is_fallback = "fallback" in decision.get("reason", "").lower()
