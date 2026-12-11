@@ -4,7 +4,6 @@ Verifies JSONL persistence and schema compliance in an isolated temporary direct
 """
 from datetime import datetime
 import json
-import pytest
 from audit import log_decision
 
 
