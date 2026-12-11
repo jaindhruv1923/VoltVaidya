@@ -2,7 +2,6 @@
 Unit tests for telemetry summary calculations.
 Tests baseline windowing, percentage drift calculations, and trend classification.
 """
-import os
 import pytest
 from telemetry import build_summary
 from data.generate_sample import save_sample_data
