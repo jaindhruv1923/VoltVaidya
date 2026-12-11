@@ -3,6 +3,8 @@ RAG diagnostic agent stub for VoltVaidya.
 Placeholder module for appliance manual retrieval and grounded explanation.
 """
 
+AGENT_RESPONSE = {"agent": "rag", "status": "stub", "note": "not implemented yet"}
+
 
 def run(payload: dict) -> dict:
     """Execute RAG diagnostic stub.
@@ -16,4 +18,4 @@ def run(payload: dict) -> dict:
     Returns:
         dict: A status dictionary containing agent name, status, and note.
     """
-    return {"agent": "rag", "status": "stub", "note": "not implemented yet"}
+    return AGENT_RESPONSE
