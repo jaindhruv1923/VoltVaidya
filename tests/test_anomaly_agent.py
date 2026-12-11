@@ -23,15 +23,15 @@ class TestAnomalyAgent(unittest.TestCase):
         payload = {"sensor_id": "temp_01", "value": 42.0}
         result = anomaly_agent.run(payload)
         self.assertIsInstance(result, dict)
-        self.assertEqual(result.get("agent"), "anomaly")
-        self.assertEqual(result.get("status"), "stub")
+        self.assertEqual(result["agent"], "anomaly")
+        self.assertEqual(result["status"], "stub")
         self.assertIn("note", result)
 
     def test_run_with_empty_payload(self):
         result = anomaly_agent.run({})
         self.assertIsInstance(result, dict)
-        self.assertEqual(result.get("agent"), "anomaly")
-        self.assertEqual(result.get("status"), "stub")
+        self.assertEqual(result["agent"], "anomaly")
+        self.assertEqual(result["status"], "stub")
 
 
 if __name__ == "__main__":
