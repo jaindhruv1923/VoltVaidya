@@ -3,8 +3,10 @@ Reporting agent stub for VoltVaidya.
 Placeholder module for generating user-facing health summaries and recommendations.
 """
 
+from typing import Dict, Any
 
-def run(payload: dict) -> dict:
+
+def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     Execute reporting agent stub.
     WHAT: Returns a placeholder response acknowledging input payload.
