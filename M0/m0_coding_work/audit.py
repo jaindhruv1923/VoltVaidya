@@ -6,18 +6,19 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+from typing import Any, Dict
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_LOG_PATH = str(BASE_DIR / "logs" / "audit.jsonl")
 
 
 def log_decision(
-    input_summary: dict,
+    input_summary: Dict[str, Any],
     chosen_agent: str,
     reason: str,
     used_fallback: bool = False,
     log_path: str = DEFAULT_LOG_PATH,
-) -> dict:
+) -> Dict[str, Any]:
     """
     Append an agent routing decision to the persistent audit log.
     WHAT: Serializes input telemetry, selected specialist, justification, and fallback flag into a JSONL entry.

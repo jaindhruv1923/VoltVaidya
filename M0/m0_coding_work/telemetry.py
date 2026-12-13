@@ -10,6 +10,17 @@ import pandas as pd
 def build_summary(csv_path: str) -> dict[str, Any]:
     """
     Build statistical summary of appliance power telemetry from a CSV file.
+
+    Args:
+        csv_path (str): The file path to the CSV containing power measurements.
+
+    Returns:
+        dict[str, Any]: A dictionary containing statistical metrics such as row count,
+        mean, standard deviation, recent and baseline means, percentage change, and trend.
+
+    Raises:
+        ValueError: If the CSV file does not contain a 'watts' column.
+
     WHAT: Computes mean, standard deviation, baseline (first 160 rows), recent window (last 40 rows),
           percentage change, and a categorical trend direction.
     WHY: Reduces raw sensor time series into high-level features for the Coordinator agent to route.
