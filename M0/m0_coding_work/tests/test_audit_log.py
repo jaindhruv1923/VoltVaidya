@@ -24,13 +24,15 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
         log_path=log_file,
     )
     
-    assert result["chosen_agent"] == "anomaly"
+    assert result is not None and isinstance(result, dict)
+    assert result.get("chosen_agent") == "anomaly"
     
     with open(log_file, "r", encoding="utf-8") as f:
         lines = f.readlines()
         
     assert len(lines) == 1
     record = json.loads(lines[0])
+    assert isinstance(record, dict)
     
     # Check required keys
     required_keys = {"timestamp", "input_summary", "chosen_agent", "reason", "used_fallback"}
@@ -41,4 +43,5 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
     assert record["reason"] == "Power consumption shows an upward trend."
     assert record["used_fallback"] is False
     assert record["input_summary"] == dummy_summary
-    datetime.fromisoformat(record["timestamp"])
+    parsed_time = datetime.fromisoformat(record["timestamp"])
+    assert parsed_time is not None
