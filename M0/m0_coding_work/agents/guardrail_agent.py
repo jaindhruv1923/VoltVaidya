@@ -15,6 +15,9 @@ def run(payload: dict) -> dict:
         dict: A dictionary indicating the stub status of the guardrail agent.
 
     Raises:
-        None: This stub implementation does not raise explicit exceptions.
+        TypeError: If payload is not a dictionary.
     """
+    if not isinstance(payload, dict):
+        raise TypeError(f"Expected payload to be a dict, got {type(payload).__name__}")
+
     return {"agent": "guardrail", "status": "stub", "note": "not implemented yet"}

@@ -18,6 +18,9 @@ def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
     WHAT: Produces a DataFrame of timestamps and wattage with gradual degradation drift in recent readings.
     WHY: Provides reproducible input data to test baseline calculation and anomaly detection.
     """
+    if not isinstance(n_rows, int) or n_rows < 40:
+        raise ValueError("n_rows must be an integer greater than or equal to 40.")
+
     random.seed(seed)
     start_time = datetime(2026, 9, 1, 0, 0, 0)
     timestamps = [start_time + timedelta(minutes=15 * i) for i in range(n_rows)]
@@ -45,7 +48,13 @@ def save_sample_data(output_path: str = DEFAULT_DATA_PATH) -> str:
     WHAT: Ensures destination directory exists and exports the telemetry dataset.
     WHY: Persists test fixture on disk for pipeline runs and test assertions.
     """
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    if not output_path:
+        raise ValueError("output_path cannot be empty or None.")
+
+    dirname = os.path.dirname(output_path)
+    if dirname:
+        os.makedirs(dirname, exist_ok=True)
+        
     df = generate_telemetry_data()
     df.to_csv(output_path, index=False)
     return output_path
