@@ -18,4 +18,6 @@ def run(payload: dict) -> dict:
         Returns the stub response regardless of payload content as business logic
         is not yet implemented.
     """
+    if not isinstance(payload, dict):
+        payload = {}
     return {"agent": "scheduler", "status": "stub", "note": "not implemented yet"}
