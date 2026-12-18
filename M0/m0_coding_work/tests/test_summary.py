@@ -28,9 +28,20 @@ def test_build_summary_trend_and_pct_change(sample_csv):
     """
     summary = build_summary(sample_csv)
     
+    assert isinstance(summary, dict), "build_summary must return a dictionary"
     assert summary["n_rows"] == 200
     assert summary["trend"] == "rising"
     assert 10.0 <= summary["pct_change"] <= 20.0
     assert summary["recent_mean_watts"] > summary["baseline_mean_watts"]
     assert "mean_watts" in summary
     assert "std_watts" in summary
+
+
+def test_build_summary_nonexistent_file():
+    """
+    Verify that build_summary raises appropriate error for non-existent file path.
+    WHAT: Asserts Exception (FileNotFoundError or ValueError) is raised for invalid path.
+    WHY: Ensures telemetry processing fails safely on missing input files.
+    """
+    with pytest.raises((FileNotFoundError, ValueError)):
+        build_summary("non_existent_file.csv")

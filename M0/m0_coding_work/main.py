@@ -11,6 +11,7 @@ from telemetry import build_summary
 from agents import coordinator
 
 DEFAULT_CSV_PATH = str(Path(__file__).resolve().parent / "data" / "sample_telemetry.csv")
+CONNECTION_ERR_KEYWORDS = ("connect", "refused", "connection", "11434")
 
 
 def run_pipeline(csv_path: str = DEFAULT_CSV_PATH) -> None:
@@ -43,8 +44,8 @@ def run_pipeline(csv_path: str = DEFAULT_CSV_PATH) -> None:
     try:
         decision = coordinator.route(summary)
     except Exception as exc:
-        err_msg = str(exc)
-        if any(keyword in err_msg.lower() for keyword in ["connect", "refused", "connection", "11434"]):
+        err_msg_lower = str(exc).lower()
+        if any(keyword in err_msg_lower for keyword in CONNECTION_ERR_KEYWORDS):
             print("\n[ERROR] Could not connect to Ollama.")
             print(f"Please make sure Ollama is running at {OLLAMA_API_BASE} and '{OLLAMA_MODEL}' is pulled.")
             print("To start Ollama, open a terminal and run: ollama serve")

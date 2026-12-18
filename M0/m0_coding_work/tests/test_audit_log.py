@@ -24,7 +24,7 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
         log_path=log_file,
     )
     
-    assert result is not None and isinstance(result, dict)
+    assert isinstance(result, dict)
     assert result.get("chosen_agent") == "anomaly"
     
     with open(log_file, "r", encoding="utf-8") as f:
@@ -36,7 +36,7 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
     
     # Check required keys
     required_keys = {"timestamp", "input_summary", "chosen_agent", "reason", "used_fallback"}
-    assert required_keys.issubset(record.keys())
+    assert required_keys.issubset(record)
     
     # Verify field values and ISO timestamp
     assert record["chosen_agent"] == "anomaly"
