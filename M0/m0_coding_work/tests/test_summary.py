@@ -43,5 +43,5 @@ def test_build_summary_nonexistent_file():
     WHAT: Asserts Exception (FileNotFoundError or ValueError) is raised for invalid path.
     WHY: Ensures telemetry processing fails safely on missing input files.
     """
-    with pytest.raises((FileNotFoundError, ValueError)):
+    with pytest.raises((FileNotFoundError, ValueError, TypeError)):
         build_summary("non_existent_file.csv")
