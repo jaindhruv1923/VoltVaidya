@@ -24,25 +24,22 @@ def log_decision(
     WHAT: Serializes input telemetry, selected specialist, justification, and fallback flag into a JSONL entry.
     WHY: Preserves decision transparency and accountability for appliance maintenance recommendations.
     """
-    if not log_path:
-        log_path = DEFAULT_LOG_PATH
+    target_log_path = log_path if log_path else DEFAULT_LOG_PATH
+    safe_input_summary = input_summary if input_summary is not None else {}
 
-    if input_summary is None:
-        input_summary = {}
-
-    log_dir = os.path.dirname(os.path.abspath(log_path))
+    log_dir = os.path.dirname(os.path.abspath(target_log_path))
     if log_dir:
         os.makedirs(log_dir, exist_ok=True)
     
     entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "input_summary": input_summary,
+        "input_summary": safe_input_summary,
         "chosen_agent": chosen_agent,
         "reason": reason,
         "used_fallback": bool(used_fallback),
     }
     
-    with open(log_path, "a", encoding="utf-8") as f:
+    with open(target_log_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, default=str) + "\n")
         
     return entry
