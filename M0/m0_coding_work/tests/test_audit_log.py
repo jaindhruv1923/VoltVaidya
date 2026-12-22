@@ -34,11 +34,9 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
     record = json.loads(lines[0])
     assert isinstance(record, dict)
     
-    # Check required keys
     required_keys = {"timestamp", "input_summary", "chosen_agent", "reason", "used_fallback"}
     assert required_keys.issubset(record)
     
-    # Verify field values and ISO timestamp
     assert record["chosen_agent"] == "anomaly"
     assert record["reason"] == "Power consumption shows an upward trend."
     assert record["used_fallback"] is False
