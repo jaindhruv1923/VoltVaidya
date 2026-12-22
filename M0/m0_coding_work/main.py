@@ -56,8 +56,7 @@ def run_pipeline(csv_path: str = DEFAULT_CSV_PATH) -> None:
         raise ValueError("Coordinator returned invalid or incomplete decision structure.")
 
     # Record decision if route did not already log it as fallback
-    is_fallback = "fallback" in decision.get("reason", "").lower()
-    if not is_fallback:
+    if "fallback" not in decision.get("reason", "").lower():
         log_decision(summary, decision["next_agent"], decision["reason"], used_fallback=False)
 
     print("\n--- Coordinator Routing Decision ---")
