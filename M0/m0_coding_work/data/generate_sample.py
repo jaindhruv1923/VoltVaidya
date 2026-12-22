@@ -23,23 +23,27 @@ def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
 
     random.seed(seed)
     start_time = datetime(2026, 9, 1, 0, 0, 0)
-    timestamps = [start_time + timedelta(minutes=15 * i) for i in range(n_rows)]
+    timestamps = [
+        (start_time + timedelta(minutes=15 * i)).strftime("%Y-%m-%d %H:%M:%S")
+        for i in range(n_rows)
+    ]
     
-    baseline_rows = n_rows - 40
+    drift_rows = 40
+    baseline_rows = n_rows - drift_rows
     watts = []
     
-    # First 160 readings: stable baseline around 1200W with minor noise (+/- 25W)
+    # First readings: stable baseline around 1200W with minor noise (+/- 25W)
     for _ in range(baseline_rows):
         noise = random.uniform(-25.0, 25.0)
         watts.append(round(1200.0 + noise, 2))
         
     # Last 40 readings: linear upward drift averaging ~15% higher (~180W average increase)
-    for i in range(40):
+    for i in range(drift_rows):
         noise = random.uniform(-25.0, 25.0)
-        drift = (i / 39.0) * 360.0
+        drift = (i / float(drift_rows - 1)) * 360.0
         watts.append(round(1200.0 + drift + noise, 2))
         
-    return pd.DataFrame({"timestamp": [ts.strftime("%Y-%m-%d %H:%M:%S") for ts in timestamps], "watts": watts})
+    return pd.DataFrame({"timestamp": timestamps, "watts": watts})
 
 
 def save_sample_data(output_path: str = DEFAULT_DATA_PATH) -> str:
@@ -51,9 +55,7 @@ def save_sample_data(output_path: str = DEFAULT_DATA_PATH) -> str:
     if not output_path:
         raise ValueError("output_path cannot be empty or None.")
 
-    dirname = os.path.dirname(output_path)
-    if dirname:
-        os.makedirs(dirname, exist_ok=True)
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         
     df = generate_telemetry_data()
     df.to_csv(output_path, index=False)
