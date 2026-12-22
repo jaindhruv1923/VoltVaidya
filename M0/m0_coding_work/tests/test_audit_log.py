@@ -27,8 +27,8 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
     assert isinstance(result, dict)
     assert result.get("chosen_agent") == "anomaly"
     
-    with open(log_file, "r", encoding="utf-8") as f:
-        lines = f.readlines()
+    with open(log_file, "r", encoding="utf-8") as file_handle:
+        lines = file_handle.readlines()
         
     assert len(lines) == 1
     record = json.loads(lines[0])
