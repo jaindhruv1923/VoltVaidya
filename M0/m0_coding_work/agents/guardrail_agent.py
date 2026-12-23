@@ -18,6 +18,7 @@ def run(payload: dict) -> dict:
         TypeError: If payload is not a dictionary.
     """
     if not isinstance(payload, dict):
-        raise TypeError(f"Expected payload to be a dict, got {type(payload).__name__}")
+        received_type = type(payload).__name__
+        raise TypeError(f"Expected payload to be a dict, got {received_type}")
 
     return {"agent": "guardrail", "status": "stub", "note": "not implemented yet"}
