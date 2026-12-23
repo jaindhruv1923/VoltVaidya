@@ -21,7 +21,7 @@ def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
     if not isinstance(n_rows, int) or n_rows < 40:
         raise ValueError("n_rows must be an integer greater than or equal to 40.")
 
-    random.seed(seed)
+    rng = random.Random(seed)
     start_time = datetime(2026, 9, 1, 0, 0, 0)
     timestamps = [
         (start_time + timedelta(minutes=15 * i)).strftime("%Y-%m-%d %H:%M:%S")
@@ -32,7 +32,7 @@ def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
     baseline_rows = n_rows - drift_rows
     
     # Pre-calculate random noise for all rows in a single batch to improve performance
-    noise_values = [random.uniform(-25.0, 25.0) for _ in range(n_rows)]
+    noise_values = [rng.uniform(-25.0, 25.0) for _ in range(n_rows)]
     
     watts = []
     
