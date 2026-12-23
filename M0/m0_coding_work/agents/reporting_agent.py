@@ -12,9 +12,7 @@ def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     WHAT: Returns a placeholder response acknowledging input payload.
     WHY: Acts as interface boundary until Milestone 5 reporting is implemented.
     """
-    if payload is None:
-        payload = {}
-    elif not isinstance(payload, dict):
+    if payload is not None and not isinstance(payload, dict):
         raise TypeError(f"Expected payload to be a dict, got {type(payload).__name__}")
 
     return {"agent": "reporting", "status": "stub", "note": "not implemented yet"}
