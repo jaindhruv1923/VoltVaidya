@@ -30,18 +30,20 @@ def generate_telemetry_data(n_rows: int = 200, seed: int = 42) -> pd.DataFrame:
     
     drift_rows = 40
     baseline_rows = n_rows - drift_rows
+    
+    # Pre-calculate random noise for all rows in a single batch to improve performance
+    noise_values = [random.uniform(-25.0, 25.0) for _ in range(n_rows)]
+    
     watts = []
     
     # First readings: stable baseline around 1200W with minor noise (+/- 25W)
-    for _ in range(baseline_rows):
-        noise = random.uniform(-25.0, 25.0)
-        watts.append(round(1200.0 + noise, 2))
+    for i in range(baseline_rows):
+        watts.append(round(1200.0 + noise_values[i], 2))
         
     # Last 40 readings: linear upward drift averaging ~15% higher (~180W average increase)
     for i in range(drift_rows):
-        noise = random.uniform(-25.0, 25.0)
         drift = (i / float(drift_rows - 1)) * 360.0
-        watts.append(round(1200.0 + drift + noise, 2))
+        watts.append(round(1200.0 + drift + noise_values[baseline_rows + i], 2))
         
     return pd.DataFrame({"timestamp": timestamps, "watts": watts})
 

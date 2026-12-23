@@ -5,6 +5,12 @@ Placeholder module for statistical anomaly detection and degradation scoring.
 
 from typing import Dict, Any
 
+_STUB_RESPONSE: Dict[str, Any] = {
+    "agent": "anomaly",
+    "status": "stub",
+    "note": "not implemented yet",
+}
+
 
 def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
@@ -14,4 +20,4 @@ def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     if not isinstance(payload, dict):
         raise TypeError("payload must be a dictionary")
-    return {"agent": "anomaly", "status": "stub", "note": "not implemented yet"}
+    return _STUB_RESPONSE.copy()
