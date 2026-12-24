@@ -35,11 +35,11 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
     assert isinstance(record, dict)
     
     required_keys = {"timestamp", "input_summary", "chosen_agent", "reason", "used_fallback"}
-    assert required_keys.issubset(record)
+    assert required_keys.issubset(record.keys())
     
     assert record["chosen_agent"] == "anomaly"
     assert record["reason"] == "Power consumption shows an upward trend."
     assert record["used_fallback"] is False
     assert record["input_summary"] == dummy_summary
     parsed_time = datetime.fromisoformat(record["timestamp"])
-    assert parsed_time is not None
+    assert isinstance(parsed_time, datetime)
