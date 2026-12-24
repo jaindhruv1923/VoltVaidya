@@ -54,7 +54,7 @@ def save_sample_data(output_path: str = DEFAULT_DATA_PATH) -> str:
     WHAT: Ensures destination directory exists and exports the telemetry dataset.
     WHY: Persists test fixture on disk for pipeline runs and test assertions.
     """
-    if not output_path:
+    if not output_path or not str(output_path).strip():
         raise ValueError("output_path cannot be empty or None.")
 
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)

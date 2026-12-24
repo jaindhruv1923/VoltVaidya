@@ -3,9 +3,9 @@ Anomaly detection agent stub for VoltVaidya.
 Placeholder module for statistical anomaly detection and degradation scoring.
 """
 
-from typing import Dict, Any
+from typing import Any, Dict, Final
 
-_STUB_RESPONSE: Dict[str, Any] = {
+_STUB_RESPONSE: Final[Dict[str, Any]] = {
     "agent": "anomaly",
     "status": "stub",
     "note": "not implemented yet",

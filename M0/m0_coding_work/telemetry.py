@@ -28,7 +28,7 @@ def build_summary(csv_path: str) -> dict[str, Any]:
     if not csv_path or not isinstance(csv_path, str) or not csv_path.strip():
         raise ValueError("The csv_path argument must not be empty or None.")
 
-    df = pd.read_csv(csv_path)
+    df = pd.read_csv(csv_path, usecols=lambda col: col == "watts")
     
     if "watts" not in df.columns:
         raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.")
