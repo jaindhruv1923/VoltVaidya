@@ -18,5 +18,5 @@ def run(payload: dict) -> dict:
         Returns the stub response regardless of payload content as business logic
         is not yet implemented.
     """
-    valid_payload = payload if isinstance(payload, dict) else {}
-    return {"agent": "scheduler", "status": "stub", "note": "not implemented yet", "payload_received": bool(valid_payload)}
+    has_payload = bool(payload) if isinstance(payload, dict) else False
+    return {"agent": "scheduler", "status": "stub", "note": "not implemented yet", "payload_received": has_payload}

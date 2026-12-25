@@ -24,7 +24,7 @@ def log_decision(
     WHAT: Serializes input telemetry, selected specialist, justification, and fallback flag into a JSONL entry.
     WHY: Preserves decision transparency and accountability for appliance maintenance recommendations.
     """
-    target_log_path = log_path if log_path else DEFAULT_LOG_PATH
+    target_log_path = log_path or DEFAULT_LOG_PATH
     safe_input_summary = input_summary if input_summary is not None else {}
 
     log_dir = os.path.dirname(os.path.abspath(target_log_path))

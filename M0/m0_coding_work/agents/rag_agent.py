@@ -3,9 +3,11 @@ RAG diagnostic agent stub for VoltVaidya.
 Placeholder module for appliance manual retrieval and grounded explanation.
 """
 
-AGENT_RESPONSE = {"agent": "rag", "status": "stub", "note": "not implemented yet"}
+from typing import Dict, Any
 
-def run(payload: dict) -> dict:
+AGENT_RESPONSE: Dict[str, Any] = {"agent": "rag", "status": "stub", "note": "not implemented yet"}
+
+def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Execute RAG diagnostic stub.
 
     Acts as an interface boundary until the Milestone 2 RAG retriever
