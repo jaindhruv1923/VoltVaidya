@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 # Load key-value pairs from local .env file relative to this config file
 ENV_PATH: Path = Path(__file__).resolve().parent / ".env"
 if ENV_PATH.is_file():
-    load_dotenv(dotenv_path=ENV_PATH)
+    load_dotenv(dotenv_path=ENV_PATH, encoding="utf-8")
 
 # Model and host endpoint configurations for local Ollama instance
 OLLAMA_MODEL: str = (os.getenv("OLLAMA_MODEL") or "").strip() or "qwen3:4b"
