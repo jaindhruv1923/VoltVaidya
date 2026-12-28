@@ -4,7 +4,6 @@ WHAT: Generates 200 rows of 15-minute split-AC wattage readings with upward drif
 WHY: Simulates early appliance degradation with reproducible numbers for testing without live sensors.
 """
 from datetime import datetime, timedelta
-import os
 from pathlib import Path
 import random
 import pandas as pd

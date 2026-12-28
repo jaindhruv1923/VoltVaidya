@@ -5,6 +5,8 @@ Placeholder module for statistical anomaly detection and degradation scoring.
 
 from typing import Any, Dict, Final
 
+__all__ = ["run"]
+
 _STUB_RESPONSE: Final[Dict[str, Any]] = {
     "agent": "anomaly",
     "status": "stub",
