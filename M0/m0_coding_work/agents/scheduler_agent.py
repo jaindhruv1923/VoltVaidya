@@ -3,8 +3,10 @@ Tariff scheduler agent stub for VoltVaidya.
 Placeholder module for time-of-use electricity pricing optimization and rescheduling.
 """
 
+from typing import Any, Dict
 
-def run(payload: dict) -> dict:
+
+def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     Execute tariff scheduler stub.
 
