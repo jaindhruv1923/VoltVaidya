@@ -28,7 +28,7 @@ def log_decision(
     safe_input_summary = input_summary if input_summary is not None else {}
 
     log_dir = os.path.dirname(os.path.abspath(target_log_path))
-    if log_dir:
+    if log_dir and not os.path.exists(log_dir):
         os.makedirs(log_dir, exist_ok=True)
     
     entry = {
