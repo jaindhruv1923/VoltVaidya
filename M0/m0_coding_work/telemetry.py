@@ -25,11 +25,14 @@ def build_summary(csv_path: str) -> dict[str, Any]:
           percentage change, and a categorical trend direction.
     WHY: Reduces raw sensor time series into high-level features for the Coordinator agent to route.
     """
-    if not csv_path or not isinstance(csv_path, str) or not csv_path.strip():
+    if not isinstance(csv_path, str) or not csv_path.strip():
         raise ValueError("The csv_path argument must not be empty or None.")
 
-    with open(csv_path, "r", encoding="utf-8") as f:
-        df = pd.read_csv(f, usecols=lambda col: col == "watts")
+    try:
+        with open(csv_path, "r", encoding="utf-8") as f:
+            df = pd.read_csv(f, usecols=lambda col: col == "watts")
+    except pd.errors.EmptyDataError:
+        raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.")
     
     if "watts" not in df.columns:
         raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.")
