@@ -31,8 +31,8 @@ def build_summary(csv_path: str) -> dict[str, Any]:
     try:
         with open(csv_path, "r", encoding="utf-8") as f:
             df = pd.read_csv(f, usecols=lambda col: col == "watts")
-    except pd.errors.EmptyDataError:
-        raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.")
+    except (pd.errors.EmptyDataError, FileNotFoundError) as err:
+        raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.") from err
     
     if "watts" not in df.columns:
         raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.")
