@@ -13,7 +13,7 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
     WHAT: Logs a decision to a temporary file, deserializes the written line, and checks schema.
     WHY: Assures compliance with audit trail integrity requirements without polluting production logs.
     """
-    log_file = str(tmp_path / "test_audit.jsonl")
+    log_file = tmp_path / "test_audit.jsonl"
     dummy_summary = {"n_rows": 200, "pct_change": 14.8, "trend": "rising"}
     
     result = log_decision(
@@ -21,15 +21,13 @@ def test_log_decision_writes_valid_jsonl(tmp_path):
         chosen_agent="anomaly",
         reason="Power consumption shows an upward trend.",
         used_fallback=False,
-        log_path=log_file,
+        log_path=str(log_file),
     )
     
     assert isinstance(result, dict)
     assert result.get("chosen_agent") == "anomaly"
     
-    with open(log_file, "r", encoding="utf-8") as log_stream:
-        lines = log_stream.readlines()
-        
+    lines = log_file.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 1
     record = json.loads(lines[0])
     assert isinstance(record, dict)

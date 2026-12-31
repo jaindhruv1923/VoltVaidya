@@ -19,4 +19,8 @@ def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     Returns:
         dict: A status dictionary containing agent name, status, and note.
     """
+    if payload is None:
+        raise ValueError("payload cannot be None")
+    if not isinstance(payload, dict):
+        raise TypeError("payload must be a dictionary")
     return AGENT_RESPONSE
