@@ -3,8 +3,10 @@ Safety guardrail agent stub for VoltVaidya.
 Placeholder module for validating diagnostic outputs and preventing hallucinated repair actions.
 """
 
+from typing import Dict, Any
 
-def run(payload: dict) -> dict:
+
+def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     Execute safety guardrail stub.
 

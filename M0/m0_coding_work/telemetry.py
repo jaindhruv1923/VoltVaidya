@@ -44,11 +44,11 @@ def build_summary(csv_path: str) -> dict[str, Any]:
     std_watts = round(float(watts_series.std()), 2)
     
     # Baseline covers initial steady operation (first 160 readings)
-    baseline_slice = watts_series.iloc[:160] if n_rows >= 160 else watts_series
+    baseline_slice = watts_series.iloc[:160]
     baseline_mean = round(float(baseline_slice.mean()), 2)
     
     # Recent window monitors degradation (last 40 readings)
-    recent_slice = watts_series.iloc[-40:] if n_rows >= 40 else watts_series
+    recent_slice = watts_series.iloc[-40:]
     recent_mean = round(float(recent_slice.mean()), 2)
     
     if baseline_mean > 0:

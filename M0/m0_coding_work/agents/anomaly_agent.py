@@ -1,5 +1,5 @@
-"""
-Anomaly detection agent stub for VoltVaidya.
+"""Anomaly detection agent stub for VoltVaidya.
+
 Placeholder module for statistical anomaly detection and degradation scoring.
 """
 
@@ -15,8 +15,8 @@ _STUB_RESPONSE: Final[Dict[str, Any]] = {
 
 
 def run(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Execute anomaly detection stub.
+    """Execute anomaly detection stub.
+
     WHAT: Returns a placeholder response acknowledging input payload.
     WHY: Acts as interface boundary until Milestone 1 anomaly detection is implemented.
     """
