@@ -29,8 +29,7 @@ def build_summary(csv_path: str) -> dict[str, Any]:
         raise ValueError("The csv_path argument must not be empty or None.")
 
     try:
-        with open(csv_path, "r", encoding="utf-8") as f:
-            df = pd.read_csv(f, usecols=lambda col: col == "watts")
+        df = pd.read_csv(csv_path, encoding="utf-8", usecols=lambda col: col == "watts")
     except (pd.errors.EmptyDataError, FileNotFoundError) as err:
         raise ValueError(f"Telemetry CSV at {csv_path} must contain a 'watts' column.") from err
     

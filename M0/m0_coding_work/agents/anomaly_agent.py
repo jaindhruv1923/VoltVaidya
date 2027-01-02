@@ -22,4 +22,4 @@ def run(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     if not isinstance(payload, dict):
         raise TypeError("payload must be a dictionary")
-    return _STUB_RESPONSE.copy()
+    return dict(_STUB_RESPONSE)

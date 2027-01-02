@@ -14,8 +14,7 @@ def sample_csv(tmp_path_factory):
     WHAT: Creates a temporary sample CSV file using generate_sample.
     WHY: Ensures test reproducibility without relying on static files in the workspace.
     """
-    sample_file = tmp_path_factory.mktemp("telemetry_data") / "test_sample.csv"
-    csv_path = str(sample_file)
+    csv_path = str(tmp_path_factory.mktemp("telemetry_data") / "test_sample.csv")
     save_sample_data(csv_path)
     return csv_path
 
